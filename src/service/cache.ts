@@ -53,10 +53,10 @@ class CacheService {
    */
   async clear(): Promise<void> {
     try {
-      await redisClient.flushdb();
-      console.log('Cache cleared');
+      await redisClient.flushdb()
+      console.log('Cache cleared')
     } catch (error) {
-      console.error('Error clearing cache:', error);
+      console.error('Error clearing cache:', error)
     }
   }
 }

@@ -3,7 +3,7 @@ import { ApolloServer } from 'apollo-server-express'
 import cors from 'cors'
 import { schema } from './graphql/schema.js'
 import { loggerMiddleware } from './middleware/logger.js'
-import cronService from './service/cron.js';
+import cronService from './service/cron.js'
 
 
 export async function createApp(): Promise<Application> {
@@ -61,6 +61,6 @@ export async function createApp(): Promise<Application> {
   })
 
   // Start cron job
-  cronService.startSyncJob();
+  cronService.startSyncJob()
   return app
 }

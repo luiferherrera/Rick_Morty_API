@@ -98,58 +98,35 @@ class CharacterService {
   async syncCharacters(): Promise<void> {
     try {
       // Get character IDs from the database
-      const characters = await Character.findAll();
-      const characterIds = characters.map(char => char.id);
+      const characters = await Character.findAll()
+      const characterIds = characters.map(char => char.id)
 
       // Fetch updated data from API
-      const apiCharacters = await rickMortyService.fetchCharacters(characterIds);
+      const apiCharacters = await rickMortyService.fetchCharacters(characterIds)
 
       // Update each character if there are changes
       characters.forEach(async (dbCharacter, index) => {
-        const apiChar = apiCharacters[index];
+        const apiChar = apiCharacters[index]
         if (apiChar) {
-          dbCharacter.status = apiChar.status;
-          dbCharacter.species = apiChar.species;
+          dbCharacter.status = apiChar.status
+          dbCharacter.species = apiChar.species
           dbCharacter.gender = apiChar.gender
-          dbCharacter.name = apiChar.name;
-          dbCharacter.origin = apiChar.origin.name;
+          dbCharacter.name = apiChar.name
+          dbCharacter.origin = apiChar.origin.name
         }
 
         // Sequelize tracks changes, so will update only if there are changes
-        await dbCharacter.save();
+        await dbCharacter.save()
       })
 
-      await cacheService.clear();
+      await cacheService.clear()
 
-      console.log('Character synchronization completed.');
+      console.log('Character synchronization completed.')
     } catch (error) {
-      console.error('Error updating characters:', error);
-      throw error;
+      console.error('Error updating characters:', error)
+      throw error
     }
   }
-
-  // /**
-  //  * Create or update character
-  //  */
-  // async upsertCharacter(characterData: RickMortyCharacter): Promise<CharacterAttributes> {
-  //   const [character] = await Character.upsert({
-  //     id: parseInt(characterData.id),
-  //     name: characterData.name,
-  //     status: characterData.status,
-  //     species: characterData.species,
-  //     type: characterData.type || '',
-  //     gender: characterData.gender,
-  //     origin: characterData.origin.name,
-  //     location: characterData.location.name,
-  //     image: characterData.image,
-  //     episode: characterData.episode.map(ep => ep.name),
-  //     url: characterData.url,
-  //     created: new Date(characterData.created),
-  //     updatedAt: new Date()
-  //   });
-
-  //   return character.toJSON();
-  // }
 }
 
 export default new CharacterService()
